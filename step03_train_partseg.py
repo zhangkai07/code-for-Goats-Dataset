@@ -217,13 +217,10 @@ def main(model_name):
        
             if args.model in ['PointNet', 'PointNetpp']:
                 seg_pred, trans_feat = classifier(points, to_categorical(label, num_classes, device))
-            elif args.model in [ 'PointNext', 'GACNet', 'PointNeXt_QG']:
+            elif args.model in [ 'PointNext', 'GACNet']:
                 seg_pred = classifier(points, points_feature)
             elif args.model in ['PointMamba']:
                 seg_pred = classifier(points, label)
-            elif args.model in ['pointnet2_seg_DQ','pointnetpp_msg_ZHS', 'pointnetpp_ssg_ZHS']:
-
-                seg_pred, _ = classifier(points0,to_categorical(label, num_classes, device).squeeze(dim=1))
             elif args.model in ['PointCNN', 'Point_TransformerV1']:
                 points = points.transpose(2, 1)
                 seg_pred = classifier(points)
@@ -279,12 +276,10 @@ def main(model_name):
 
                 if args.model in ['PointNet', 'PointNetpp' ]:
                     seg_pred, _ = classifier(points, to_categorical(label, num_classes, device))
-                elif args.model in [ 'PointNext', 'GACNet', 'PointNeXt_QG']:
+                elif args.model in [ 'PointNext', 'GACNet']:
                     seg_pred = classifier(points, points_feature)
                 elif args.model in ['PointMamba']:
                     seg_pred = classifier(points, label)
-                elif args.model in ['pointnet2_seg_DQ','pointnetpp_msg_ZHS','pointnetpp_ssg_ZHS']:
-                    seg_pred, _ = classifier(points_s, to_categorical(label,num_classes, device).squeeze(dim=1))
                 elif args.model in ['PointCNN','Point_TransformerV1']:
                     points = points.transpose(2, 1)
                     seg_pred = classifier(points)
@@ -381,7 +376,7 @@ if __name__ == '__main__':
     # model_list = ['PointNet','PointNetpp','PointCNN','Point_TransformerV1','PointMLP','PointNext','PointMamba', 'GACNet','pointnet2_seg_DQ', 'pointnetpp_msg_ZHS','pointnetpp_ssg_ZHS']
     
 
-    # model_list = ['PointNet','PointNetpp','Point_TransformerV1','PointNext', 'PointNeXt_QG'] # 
-    model_list = ['PointNeXt_QG',] # 
+    # model_list = ['PointNet','PointNetpp','Point_TransformerV1','PointNext',] # 
+    model_list = [] # 
     for model_names in model_list:
         main(model_names)
